@@ -10,5 +10,4 @@ Copy `.env.example` to `.env` and set `JIBIT_PPG_API_KEY` and
 Health is available at `/api/jibit/v1/health`; readiness returns unavailable
 until both provider keys are configured.
 
-Run the adapter tests with `PYTHONPATH=. uv run --with-requirements
-requirements-dev.txt pytest -q`.
+Run the adapter tests with `uv run --extra dev pytest -q`.
