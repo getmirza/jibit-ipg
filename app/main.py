@@ -10,6 +10,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field
 
+from app.tracing import install_tracing
+
 BASE = (os.getenv("JIBIT_BASE_URL") or "https://napi.jibit.ir/ppg/v3").rstrip("/")
 API_KEY = os.getenv("JIBIT_PPG_API_KEY", "")
 SECRET_KEY = os.getenv("JIBIT_PPG_SECRET_KEY", "")
@@ -23,6 +25,7 @@ app = FastAPI(
     docs_url=f"{PREFIX}/docs",
     openapi_url=f"{PREFIX}/openapi.json",
 )
+install_tracing(app)
 
 
 class PaymentRequest(BaseModel):
